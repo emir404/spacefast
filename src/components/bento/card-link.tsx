@@ -110,8 +110,12 @@ export function CardLink({ caption }: { caption: React.ReactNode }) {
         drift={{ y: 20, rotate: -6 }}
         className="absolute top-[calc(181*var(--u))] left-[calc(50*var(--u))] flex h-[calc(117.392*var(--u))] w-[calc(383.576*var(--u))] items-center justify-center"
       >
+        {/* Figma also puts a 3px backdrop blur on the pill. Behind a fill
+            that is 95% opaque it is imperceptible, and a backdrop-filter
+            re-samples whatever scrolls beneath it on every frame — real cost
+            (worst in Safari) for no visible ink, so it stays off. */}
         <div className="rotate-[6.52deg]">
-          <div className="flex w-[calc(377.5*var(--u))] items-start gap-[calc(10*var(--u))] rounded-[calc(20*var(--u))] bg-[rgba(242,242,242,0.95)] p-[calc(15*var(--u))] shadow-[0_calc(5*var(--u))_calc(30*var(--u))_rgba(0,0,0,0.1)] backdrop-blur-[3px]">
+          <div className="flex w-[calc(377.5*var(--u))] items-start gap-[calc(10*var(--u))] rounded-[calc(20*var(--u))] bg-[rgba(242,242,242,0.95)] p-[calc(15*var(--u))] shadow-[0_calc(5*var(--u))_calc(30*var(--u))_rgba(0,0,0,0.1)]">
             <span className="relative block size-[calc(45*var(--u))] shrink-0 rounded-[calc(6.944*var(--u))] bg-white">
               <Image
                 src="/brand/spacefast-favicon.png"

@@ -83,6 +83,11 @@ export const revealVariants: Variants = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
+    // Dropped once the entrance lands. A leftover `blur(0px)` renders
+    // identically but is still a filter: it pins a stacking context and its
+    // own compositor surface, and dozens of settled reveals were dragging one
+    // each through every scroll frame after the animation was long over.
+    transitionEnd: { filter: "none" },
   },
 };
 
@@ -114,7 +119,16 @@ export const driftVariants: Variants = {
     scale,
     filter: blurFor(Math.hypot(x, y) || (scale !== 1 ? POP_TRAVEL : 0)),
   }),
-  visible: { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" },
+  visible: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    rotate: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    // Same cleanup as `revealVariants`: see the note there.
+    transitionEnd: { filter: "none" },
+  },
 };
 
 /** Container variants — children inherit `hidden`/`visible` and fire in sequence. */
