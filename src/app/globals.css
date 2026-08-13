@@ -1,26 +1,242 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* ---------------------------------------------------------------------------
+ * Theme tokens
+ *
+ * `@theme inline` is what turns a CSS variable into a Tailwind utility, so
+ * everything the design will reach for lives here. The colour values further
+ * down are a deliberately neutral placeholder palette — swap them when the
+ * brand palette lands and every component follows automatically.
+ * ------------------------------------------------------------------------- */
 @theme inline {
+  /* Typography. `font-heading` is Recoleta (see lib/fonts.ts); `font-sans` is
+   * the SF Pro system stack, which needs no files to render real SF Pro on
+   * Apple devices. */
+  --font-heading: var(--font-recoleta), Georgia, "Times New Roman", serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand. `ink` is the near-black the headings are set in — deliberately not
+   * `foreground`, which the placeholder palette owns and will keep changing.
+   * `brand-soft`/`brand` are the two stops of the classic button's gradient. */
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+
+  /* The secondary classic button's gradient, plus the label colour on it. */
+  --color-raised: var(--raised);
+  --color-raised-soft: var(--raised-soft);
+  --color-raised-foreground: var(--raised-foreground);
+
+  /* The barely-there fill behind the hero's badge. It earns a token only
+   * because it has to invert — a near-white pill on a dark page is the one way
+   * this design breaks if the theme is ever switched. */
+  --color-surface-subtle: var(--surface-subtle);
+
+  /* The hairline the FAQ rules are drawn in — lighter and cooler than
+   * `border`, and, like `surface-subtle`, a colour that has to invert rather
+   * than dim: 30% of a pale grey is nothing at all on a dark page. */
+  --color-rule: var(--rule);
+
+  /* The bento cards' paper cream. Deliberately does NOT invert — the
+   * illustrations printed on it are drawn for light, same reasoning as the
+   * chat bubbles' literal colours. */
+  --color-surface-card: var(--surface-card);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Five near-invisible layers that together lift the sketch off the page. One
+   * token so they can never drift apart. `drop-shadow` rather than `shadow`
+   * because the sketch is a cut-out PNG — a box-shadow would trace its
+   * transparent bounding box instead of the drawn edge. */
+  --drop-shadow-sketch:
+    0 20px 11.544px rgb(0 0 0 / 0), 0 18px 9.62px rgb(0 0 0 / 0.01),
+    0 6px 7.696px rgb(0 0 0 / 0.02), 0 3px 5.772px rgb(0 0 0 / 0.02),
+    0 1.924px 3.848px rgb(0 0 0 / 0.02);
+
+  /* The same five layers at half the blur, for the caption pill that overlaps
+   * the sketch. `shadow` rather than `drop-shadow` this time: the pill is a
+   * real box, so its own edge is the shape that should cast. */
+  --shadow-pill:
+    0 20px 5.772px rgb(0 0 0 / 0), 0 18px 4.81px rgb(0 0 0 / 0.01),
+    0 6px 3.848px rgb(0 0 0 / 0.02), 0 3px 2.886px rgb(0 0 0 / 0.02),
+    0 1.924px 1.924px rgb(0 0 0 / 0.02);
+
+  /* The bento cards' lift — one soft layer, straight from Figma. */
+  --shadow-card: 0 4px 24px rgb(14 14 16 / 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------------------------------------------------------------------
+ * Type styles
+ *
+ * The design specifies desktop sizes only (64px / 48px). Both are clamped so
+ * they scale down rather than overflow on a phone; the upper bound of each
+ * clamp is the exact Figma value, so the design is reproduced at its intended
+ * width and degrades gracefully below it. Tracking is -0.02em at both sizes,
+ * which is what -1.28px/64px and -0.96px/48px work out to.
+ * ------------------------------------------------------------------------- */
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.62rem + 3.75vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility text-section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.53rem + 2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Placeholder palette — neutral greys, no brand opinion yet. */
+:root {
+  --radius: 0.625rem;
+
+  /* The header's drawn height — 18 + 64 + 22, straight from the design — and
+   * the screen the hero fills underneath it, so the two together come to
+   * exactly one viewport. `svh` rather than `vh` so a phone's collapsing URL bar
+   * can't make the hero taller than the screen it is meant to fit.
+   *
+   * The cap stops the hero growing without limit on a tall display, where it
+   * would strand its own content in the middle of an empty page. */
+  --header-height: 104px;
+  --hero-height: min(100svh - var(--header-height), 1080px);
+
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* Brand values, straight from the design. */
+  --ink: #0e0e10;
+  --brand-soft: #f67c61;
+  --brand: #ff603d;
+  --raised-soft: #f3f3f3;
+  --raised: #e8e4e4;
+  --raised-foreground: #111111;
+  --surface-subtle: #fafafa;
+  --rule: rgb(205 214 218 / 0.3);
+
+  /* Figma draws the bento cards as rgb(245 243 238 / 0.8) over the white page;
+   * stored pre-composited so the cards read as printed paper on any ground.
+   * Deliberately absent from `.dark` — the cards stay light there. */
+  --surface-card: #f7f5f1;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  /* The design is light-only. These keep the theme toggle honest: `ink` has to
+   * invert or every heading disappears, and the secondary button's gradient has
+   * to darken. The brand orange is the brand — it does not change. */
+  --ink: oklch(0.985 0 0);
+  --raised-soft: oklch(0.29 0 0);
+  --raised: oklch(0.24 0 0);
+  --raised-foreground: oklch(0.985 0 0);
+  --surface-subtle: oklch(0.269 0 0);
+  --rule: oklch(1 0 0 / 12%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Recoleta and the design's near-black on every heading by default, so
+   * sections don't have to remember either one. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-ink;
+  }
+
+  /* Global safety net. Motion components also check this at the JS level.
+   * The !important is load-bearing here: this has to beat any animation a
+   * component sets, which is the whole point of the override. */
+  /* biome-ignore-start lint/complexity/noImportantStyles: must override component-level animation */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: must override component-level animation */
 }

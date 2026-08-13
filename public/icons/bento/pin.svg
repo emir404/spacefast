@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="timeline">
+<path id="Vector" d="M9.00002 16.5C9.82847 16.5 10.5 15.8284 10.5 15C10.5 14.1715 9.82847 13.5 9.00002 13.5C8.17157 13.5 7.50002 14.1715 7.50002 15C7.50002 15.8284 8.17157 16.5 9.00002 16.5Z" stroke="#FF603D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M8.99998 1.50005C6.7218 1.50005 4.87498 3.34687 4.87498 5.62505C4.87498 7.51325 6.1436 9.10505 7.87498 9.5948L8.99998 11.25L10.125 9.5948C11.8564 9.10505 13.125 7.51325 13.125 5.62505C13.125 3.34687 11.2782 1.50005 8.99998 1.50005Z" stroke="#FF603D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M9 3.75005V5.62505L10.125 6.37505" stroke="#FF603D" stroke-opacity="0.66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_4" d="M10.5 15H15.75M7.5 15H2.25" stroke="#FF603D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
