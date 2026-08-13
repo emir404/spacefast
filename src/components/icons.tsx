@@ -56,9 +56,8 @@ export function ClaudeIcon({ className }: IconProps) {
  * arms are noticeably longer than a plus turned 45°, which is why the accordion
  * swaps the two rather than rotating one into the other.
  *
- * Both export black, so `dark:invert` is what carries them onto a dark page —
- * the same treatment `TumblrWordmark` gets, and the reason the accordion sets
- * no colour of its own on them.
+ * Both export black, which is the colour they are drawn in on this light-only
+ * page, so the accordion sets no colour of its own on them.
  */
 export function PlusIcon({ className }: IconProps) {
   return (
@@ -67,7 +66,7 @@ export function PlusIcon({ className }: IconProps) {
       alt=""
       width={24}
       height={24}
-      className={cn("size-6 dark:invert", className)}
+      className={cn("size-6", className)}
     />
   );
 }
@@ -80,7 +79,7 @@ export function XmarkIcon({ className }: IconProps) {
       alt=""
       width={24}
       height={24}
-      className={cn("size-6 dark:invert", className)}
+      className={cn("size-6", className)}
     />
   );
 }
@@ -89,9 +88,8 @@ export function XmarkIcon({ className }: IconProps) {
  * The three marks in the footer's link row.
  *
  * Each is drawn at 12px in the design and exports as solid `#111` on
- * transparent, so — like `PlusIcon` and the tumblr wordmark — `dark:invert` is
- * what carries them onto a dark page, and the link they sit in sets no colour
- * of its own on them.
+ * transparent — already the colour they are drawn in on this light-only page,
+ * so the link they sit in sets no colour of its own on them.
  *
  * Reddit's is the odd one: 12×10 rather than square, because the design uses
  * the snoo head alone rather than the badged circle lucide draws.
@@ -103,7 +101,7 @@ export function XIcon({ className }: IconProps) {
       alt=""
       width={12}
       height={12}
-      className={cn("size-3 dark:invert", className)}
+      className={cn("size-3", className)}
     />
   );
 }
@@ -116,7 +114,7 @@ export function GitHubIcon({ className }: IconProps) {
       alt=""
       width={12}
       height={12}
-      className={cn("size-3 dark:invert", className)}
+      className={cn("size-3", className)}
     />
   );
 }
@@ -129,7 +127,7 @@ export function RedditIcon({ className }: IconProps) {
       alt=""
       width={12}
       height={10}
-      className={cn("h-2.5 w-3 dark:invert", className)}
+      className={cn("h-2.5 w-3", className)}
     />
   );
 }
@@ -152,9 +150,7 @@ export function TumblrWordmark({ className }: IconProps) {
       alt="Tumblr"
       width={172}
       height={35}
-      // The mark is solid black on transparent, so it disappears against a dark
-      // pill. Inverting it is exactly the white wordmark tumblr uses there.
-      className={cn("h-6 w-[43px] object-contain dark:invert", className)}
+      className={cn("h-6 w-[43px] object-contain", className)}
     />
   );
 }

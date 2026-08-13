@@ -1,7 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* The vendored agent skills are prose about writing Tailwind, full of class
+ * names in code samples, and Tailwind's scanner cannot tell an example from
+ * real markup — it was compiling them into the shipped stylesheet. That is how
+ * a `dark:` rule survived this page going light-only. Not source; don't scan. */
+@source not "../../.agents";
+@source not "../../.claude";
 
 /* ---------------------------------------------------------------------------
  * Theme tokens
@@ -122,6 +127,12 @@
 
 /* Placeholder palette — neutral greys, no brand opinion yet. */
 :root {
+  /* The page is light-only, and this is what makes that true of the parts CSS
+   * doesn't paint: scrollbars, form controls, the canvas behind a rubber-band
+   * scroll. Without it a visitor whose OS is set to dark gets a light page
+   * framed in dark chrome. */
+  color-scheme: light;
+
   --radius: 0.625rem;
 
   /* The header's drawn height — 18 + 64 + 22, straight from the design — and
@@ -165,41 +176,8 @@
   --rule: rgb(205 214 218 / 0.3);
 
   /* Figma draws the bento cards as rgb(245 243 238 / 0.8) over the white page;
-   * stored pre-composited so the cards read as printed paper on any ground.
-   * Deliberately absent from `.dark` — the cards stay light there. */
+   * stored pre-composited so the cards read as printed paper on any ground. */
   --surface-card: #f7f5f1;
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-
-  /* The design is light-only. These keep the theme toggle honest: `ink` has to
-   * invert or every heading disappears, and the secondary button's gradient has
-   * to darken. The brand orange is the brand — it does not change. */
-  --ink: oklch(0.985 0 0);
-  --raised-soft: oklch(0.29 0 0);
-  --raised: oklch(0.24 0 0);
-  --raised-foreground: oklch(0.985 0 0);
-  --surface-subtle: oklch(0.269 0 0);
-  --rule: oklch(1 0 0 / 12%);
 }
 
 @layer base {

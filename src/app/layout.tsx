@@ -7,22 +7,15 @@ import "./globals.css";
 
 export const metadata: Metadata = createMetadata();
 
+// One colour, unconditionally: the page is light whatever the OS prefers, so
+// browser chrome that keys off this should be too.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning is required by next-themes, which writes the
-    // theme class onto <html> before React hydrates.
-    <html
-      lang="en"
-      className={`${fontVariables} h-full antialiased`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Providers>{children}</Providers>
         <Toaster />
