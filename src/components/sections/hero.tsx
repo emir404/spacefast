@@ -86,7 +86,7 @@ export function Hero() {
             {/* One sentence that happens to end in a logo, so it is one
                 paragraph rather than a label beside an image. */}
             <p className="flex items-center gap-1.5 rounded-full bg-rule px-4 py-2 text-center font-medium text-ink/70 text-sm leading-[1.1] tracking-[-0.04em]">
-              Brought to you by makers of
+              Brought to you by the makers of
               <TumblrWordmark />
             </p>
           </StaggerItem>
@@ -111,7 +111,12 @@ export function Hero() {
           </StaggerItem>
 
           <StaggerItem>
-            <p className="max-w-2xl text-pretty text-center font-light text-base text-ink/60 leading-[1.3]">
+            {/* Regular, not Light. The design sets this in SF Pro Light, which
+                is a display weight — at the 16px it is actually rendered at, a
+                300 loses its stems on a warm ground and reads as greyed-out
+                rather than as quiet. The colour is what makes it secondary
+                here; the weight was doing the same job twice. */}
+            <p className="max-w-2xl text-pretty text-center text-base text-ink/60 leading-[1.3]">
               One message to your agent and it&apos;s live. No account, nothing
               to install.
             </p>

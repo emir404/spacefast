@@ -4,8 +4,14 @@ import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+// The transition names the six properties a button here actually changes —
+// colour and fill on hover, `filter` for the two classic pills' brightness,
+// `opacity` when disabled, `box-shadow` for the focus ring. It was
+// `transition-all`, which covered them by covering everything: the ring faded
+// in over 150ms rather than appearing, and any layout property a variant
+// touched would animate as a side effect of being set.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity,box-shadow,filter] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

@@ -9,6 +9,21 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { COPY_PROMPT } from "@/lib/prompt";
 
 /**
+ * The page's focus ring is Ink at 50%, which is the right answer on every
+ * surface that is paper and the wrong one here. These are the only two controls
+ * on the site drawn over a photograph, and over its dark laptop the ring
+ * measures ~1.5:1 — rendered, and invisible.
+ *
+ * So the ring is given two tones instead of one: Ink immediately outside the
+ * pill, white outside that. Whatever the picture is doing underneath, one of the
+ * two clears 3:1 against it, and the pair reads as a single indicator rather
+ * than as two. `ring-offset` is what draws the inner band — it paints over the
+ * ring rather than under it, so the offset colour is the inner ring here.
+ */
+const RING_ON_PHOTO =
+  "focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+
+/**
  * The closing banner: the same two buttons the hero ends on, over a photograph.
  *
  * It deliberately repeats the hero's call to action rather than introducing a
@@ -47,12 +62,17 @@ export function Cta() {
               blanket at the bottom.
               The design draws it as two warm reds at 50%; there is no red in
               this palette, so it is Ink at the alpha that lands on the same
-              darkness — the reds gave white type 8.1:1 falling to 8.9:1, and
-              30%/35% of Ink over this photograph gives 8.7:1 to 9.3:1. Tinting
-              the photograph was never what the scrim was for. */}
+              darkness. 30%/35% was set against the photograph's *average*
+              brightness, which is the wrong number to hold a scrim to: measured
+              at the glyphs, the heading's last word crosses the sneakers and the
+              lit grass, and the brightest 5% of the pixels under it came out at
+              2.88:1 against the 3:1 large text owes. 45%/50% — the design's own
+              figure — puts that worst case at 3.9:1 with the median still near
+              6:1. Tinting the photograph was never what the scrim was for, but
+              it has to actually cover the bright end of it. */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-linear-to-b from-ink/30 to-ink/35"
+            className="absolute inset-0 bg-linear-to-b from-ink/45 to-ink/50"
           />
 
           <div className="relative flex w-full max-w-[486px] flex-col items-center gap-6">
@@ -71,13 +91,19 @@ export function Cta() {
                 message="Prompt copied. Paste it into your AI."
                 variant="classic"
                 size="pill"
+                className={RING_ON_PHOTO}
               >
                 Copy prompt
                 <CopySimpleIcon />
               </CopyButton>
 
               {/* Same destination as the hero's pair — /docs doesn't exist yet. */}
-              <Button asChild variant="classic-secondary" size="pill">
+              <Button
+                asChild
+                variant="classic-secondary"
+                size="pill"
+                className={RING_ON_PHOTO}
+              >
                 <Link href="/docs">
                   Connect to your AI
                   <ClaudeIcon />

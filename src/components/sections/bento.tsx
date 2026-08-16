@@ -28,7 +28,7 @@ const CARDS = {
     icon: "/icons/bento/link.svg",
     label: "The link",
     caption:
-      "One message hands you a live link - publish first, sign up later. Claim it within 6 hours and it's yours, same link forever.",
+      "One message hands you a live link — publish first, sign up later. Claim it within 6 hours and it's yours, same link forever.",
     scene:
       "A chat window where Maria's message hands over a live spacefast.com link, with a claim card counting down its six hours.",
   },
@@ -36,15 +36,15 @@ const CARDS = {
     icon: "/icons/bento/pin.svg",
     label: "History",
     caption:
-      "Nothing gets lost. Every change is a kept version - roll back in one step, or take the whole thing to your own domain.",
+      "Nothing gets lost. Every change is a kept version — roll back in one step, or take the whole thing to your own domain.",
     scene:
-      "A Version History window listing kept versions - Live now, Before Maria's edits with a Restore button, Chart swapped, First publish.",
+      "A Version History window listing kept versions — Live now, Before Maria's edits with a Restore button, Chart swapped, First publish.",
   },
   access: {
     icon: "/icons/bento/access.svg",
     label: "Access",
     caption:
-      "You decide who gets in. Private by default - invite people, hand out visitor links, or make it public when you choose.",
+      "You decide who gets in. Private by default — invite people, hand out visitor links, or make it public when you choose.",
     scene:
       "A Sharing panel where Private is switched on, four people are invited, and public link access is off.",
   },
@@ -55,7 +55,7 @@ const CARDS = {
     icon: "/icons/bento/pin.svg",
     label: "Comments",
     caption:
-      "Feedback lives on the page itself. Comments pin to the exact spot - reply, resolve, and the thread never loses its context.",
+      "Feedback lives on the page itself. Comments pin to the exact spot — reply, resolve, and the thread never loses its context.",
     scene:
       "A published page where a comment from Maria is pinned to the exact bar of a chart, beside a chat thread confirming you can leave comments in the project itself.",
   },
@@ -81,9 +81,14 @@ function CardCaption({
           height={18}
           className="size-[18px] lg:size-[calc(18*var(--u))]"
         />
-        <span className="font-medium text-[17px] text-[rgba(14,14,16,0.85)] leading-none lg:text-[calc(18*var(--u))]">
+        {/* A real heading, not a styled span: these four are the card titles a
+            sighted reader navigates the section by, and they sit under the
+            section's own `h2`. `font-sans` is load-bearing the same way it is on
+            the accordion's trigger — the base layer sets every `h1`–`h6` in
+            Recoleta, and the design sets these in the sans face. */}
+        <h3 className="font-sans font-medium text-[17px] text-[rgba(14,14,16,0.85)] leading-none lg:text-[calc(18*var(--u))]">
           {label}
-        </span>
+        </h3>
       </div>
       <p
         className={cn(

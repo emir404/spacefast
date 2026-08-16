@@ -25,8 +25,15 @@ const SOCIAL_MARKS = {
   reddit: RedditIcon,
 } as const;
 
+/**
+ * The row's links are set at 14px, so their own box is 17px tall — under the
+ * 24px a target owes, and on a phone this row is the only thing in the footer
+ * anyone taps. `py-1` takes each one to 25px; `-my-1` hands the space straight
+ * back, so the row is laid out exactly where it was drawn. The row gap is 12px,
+ * so two stacked links still clear each other by 4px and no two targets touch.
+ */
 const LINK =
-  "font-medium text-ink text-sm leading-[1.2] transition-opacity hover:opacity-70";
+  "-my-1 py-1 font-medium text-ink text-sm leading-[1.2] transition-opacity hover:opacity-70";
 
 /**
  * The footer closes the page the way the hero opened it — the same badge, the
@@ -61,7 +68,7 @@ export function SiteFooter() {
                 {/* One sentence that happens to end in a logo, so it is one
                     paragraph rather than a label beside an image. */}
                 <p className="flex w-fit items-center gap-1.5 rounded-full bg-rule px-4 py-2 text-center font-medium text-ink/70 text-sm leading-[1.1] tracking-[-0.04em]">
-                  Brought to you by makers of
+                  Brought to you by the makers of
                   <TumblrWordmark />
                 </p>
               </StaggerItem>

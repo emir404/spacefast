@@ -55,7 +55,7 @@ export function CardLink({ caption }: { caption: React.ReactNode }) {
               className="origin-top-right"
             >
               <span className="relative block w-fit whitespace-pre rounded-[calc(18.211*var(--u))] bg-[#269dfd] px-[calc(11.837*var(--u))] py-[calc(8.195*var(--u))] text-[calc(13*var(--u))] text-white leading-[calc(17*var(--u))] shadow-[inset_0_4px_4px_rgba(255,255,255,0.25),inset_0_-4px_4px_rgba(255,255,255,0.25)]">
-                {"it's up -  here"}
+                {"it's up — here"}
               </span>
             </SceneItem>
 
