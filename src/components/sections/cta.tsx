@@ -63,13 +63,15 @@ export function Cta() {
               The design draws it as two warm reds at 50%; there is no red in
               this palette, so it is Ink at the alpha that lands on the same
               darkness. 30%/35% was set against the photograph's *average*
-              brightness, which is the wrong number to hold a scrim to: measured
-              at the glyphs, the heading's last word crosses the sneakers and the
-              lit grass, and the brightest 5% of the pixels under it came out at
-              2.88:1 against the 3:1 large text owes. 45%/50% — the design's own
-              figure — puts that worst case at 3.9:1 with the median still near
-              6:1. Tinting the photograph was never what the scrim was for, but
-              it has to actually cover the bright end of it. */}
+              brightness, which is the wrong figure to hold a scrim to: the
+              heading's top line crosses the sneakers and the lit grass, and
+              measured at the glyphs themselves the brightest 5% of the pixels
+              under it came out at 2.88:1 — under the 3:1 large text owes, on the
+              one line the whole section is asking to be read. Taking the stops
+              to 45%/50%, which is where the design had them, puts that worst
+              case at 3.9:1 and the median at 8.2:1. Tinting the photograph was
+              never what the scrim was for, but it does have to cover the bright
+              end of it. */}
           <div
             aria-hidden
             className="absolute inset-0 bg-linear-to-b from-ink/45 to-ink/50"
