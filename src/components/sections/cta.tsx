@@ -41,12 +41,18 @@ export function Cta() {
             className="object-cover"
           />
 
-          {/* The design's scrim. Two stops this close together are all but flat,
-              but they are what keeps the white type off the bright grass at the
-              top right without flattening the blanket at the bottom. */}
+          {/* The design's scrim, in the new palette's terms. Two stops this
+              close together are all but flat, but they are what keeps the white
+              type off the bright grass at the top right without flattening the
+              blanket at the bottom.
+              The design draws it as two warm reds at 50%; there is no red in
+              this palette, so it is Ink at the alpha that lands on the same
+              darkness — the reds gave white type 8.1:1 falling to 8.9:1, and
+              30%/35% of Ink over this photograph gives 8.7:1 to 9.3:1. Tinting
+              the photograph was never what the scrim was for. */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-linear-to-b from-[#831d07]/50 to-[#701400]/50"
+            className="absolute inset-0 bg-linear-to-b from-ink/30 to-ink/35"
           />
 
           <div className="relative flex w-full max-w-[486px] flex-col items-center gap-6">

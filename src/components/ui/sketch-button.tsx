@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
  *
  * Figma reports the docs node as 92×94, but that is its *visual* bounds — the
  * drop shadow reaches 20px past the art. Measured against the node's own
- * render, the paper itself is 73×64, exactly matching the chat bubble. Sizing
- * the frame to 92×94 would scale the art up by ~1.5x.
+ * render, the paper itself is 73×64, which is also what the other two are
+ * drawn at. Sizing the frame to 92×94 would scale the art up by ~1.5x.
  *
  * `caption` positions the pill over the art. Read those offsets off the
  * *render*, not off Figma's node box: for a rotated node Figma reports the
@@ -30,11 +30,11 @@ const sketches = {
   },
   dashboard: {
     src: "/icons/sketch-dashboard.png",
-    // No `drop-shadow-sketch`: this one is drawn with its own outline and the
-    // design gives it no shadow, unlike the docs paper beside it.
-    art: "object-contain",
-    frame: "h-16 w-[76px]",
-    caption: "ml-[0.12em] bottom-[0.29em]",
+    art: "object-contain drop-shadow-sketch",
+    frame: "h-16 w-[73px]",
+    // Centred on the paper, unlike the docs pill beside it, and dropped far
+    // enough to sit on the house's bottom edge rather than inside it.
+    caption: "ml-0 bottom-[0.06em]",
   },
   chat: {
     src: "/icons/sketch-chat.png",

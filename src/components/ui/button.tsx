@@ -22,13 +22,15 @@ const buttonVariants = cva(
         // padding because the design gives the primary a tighter right edge
         // (10px vs 12px) to sit closer to its trailing icon — `size="pill"`
         // deliberately sets no `px-*` so these win without a twMerge fight.
-        // The design specifies no hover state; the slight dim is ours, and is
-        // the one treatment that reads correctly on both the orange and the
-        // near-white gradient.
+        //
+        // The design specifies no hover state. Both get one here, and they move
+        // in opposite directions on purpose: dimming a near-black pill does
+        // nothing a visitor can see, so the primary lifts towards its lighter
+        // stop while the secondary settles the way a pale fill should.
         classic:
-          "bg-linear-to-b from-brand-soft to-brand pl-3 pr-2.5 text-white hover:brightness-[0.97] focus-visible:ring-brand/40 active:brightness-95",
+          "bg-linear-to-b from-ink-soft to-ink pl-3 pr-2.5 text-white hover:brightness-150 active:brightness-125",
         "classic-secondary":
-          "bg-linear-to-b from-raised-soft from-[6.102%] to-raised to-[101.47%] px-3 text-raised-foreground hover:brightness-[0.97] active:brightness-95",
+          "bg-raised px-3 text-raised-foreground hover:brightness-[0.97] active:brightness-95",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

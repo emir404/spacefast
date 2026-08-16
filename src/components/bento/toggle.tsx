@@ -49,7 +49,10 @@ export function Toggle({ on = false, flipOnAfter, className }: ToggleProps) {
       ref={ref}
       className={cn(
         "flex h-[calc(22*var(--wk))] w-[calc(38*var(--wk))] shrink-0 items-center rounded-full p-[calc(4*var(--wk))] transition-colors duration-200 ease-[cubic-bezier(0.65,0,0.35,1)]",
-        isOn ? "bg-[#ff603d]" : "bg-[rgba(14,14,16,0.14)]",
+        // Ink, not Marker: the knob is white, and a white knob on the
+        // highlighter is a 1.2:1 disc that disappears at this size — the one
+        // thing a toggle has to show is which end the knob is at.
+        isOn ? "bg-ink" : "bg-[rgba(12,12,12,0.14)]",
         className,
       )}
     >

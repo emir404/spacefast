@@ -65,7 +65,12 @@ export function CardComments({ caption }: { caption: React.ReactNode }) {
                 drift={{ scale: 0.5 }}
                 className="absolute top-[calc(-4*var(--wk))] left-[calc(108*var(--wk))]"
               >
-                <span className="relative flex size-[calc(22*var(--wk))] items-center justify-center rounded-[calc(5.25*var(--wk))] bg-[#ff4a00] font-medium text-[calc(11*var(--wk))] text-white shadow-[0.516px_0.516px_0.729px_rgba(0,0,0,0.26),1.404px_1.404px_1.985px_rgba(0,0,0,0.25),3.082px_3.082px_4.359px_rgba(0,0,0,0.23),6.842px_6.842px_9.677px_rgba(0,0,0,0.19),11.596px_11.596px_24.598px_rgba(0,0,0,0.23),-0.58px_-0.58px_0_rgba(149,43,0,0.53)]">
+                {/* An unread count is the one thing on this card whose whole
+                    job is to be noticed, so it keeps the accent while the rest
+                    of the mockup goes to Ink. The last shadow layer is the
+                    badge's bevel and follows the fill down into olive; the
+                    numeral flips to Ink, which is 15.6:1 where white was 1.2. */}
+                <span className="relative flex size-[calc(22*var(--wk))] items-center justify-center rounded-[calc(5.25*var(--wk))] bg-marker font-medium text-[calc(11*var(--wk))] text-ink shadow-[0.516px_0.516px_0.729px_rgba(0,0,0,0.26),1.404px_1.404px_1.985px_rgba(0,0,0,0.25),3.082px_3.082px_4.359px_rgba(0,0,0,0.23),6.842px_6.842px_9.677px_rgba(0,0,0,0.19),11.596px_11.596px_24.598px_rgba(0,0,0,0.23),-0.58px_-0.58px_0_rgba(111,124,38,0.53)]">
                   2
                   <span
                     aria-hidden

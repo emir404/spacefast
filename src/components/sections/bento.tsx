@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
  * Each card is a container-query scope: `--u` is one Figma pixel of that
  * card's design width (594 / 502 / 500 / 596), so a scene scales linearly
  * like an image while staying crisp, animatable markup. Colours inside the
- * cards are literal rather than themed — the cards are printed paper and
- * keep their light face in dark mode (see `--surface-card`).
+ * cards are literal rather than themed: they are screenshots of a product,
+ * not surfaces of this page, and they answer to that product's palette.
  *
  * Keeps `id="features"`: the header nav links `#features`.
  */
@@ -118,7 +118,7 @@ function BentoCard({
   return (
     <article
       className={cn(
-        "@container relative overflow-hidden rounded-2xl bg-surface-card shadow-card",
+        "@container relative overflow-hidden rounded-2xl bg-paper shadow-card",
         unitClassName,
         aspectClassName,
       )}

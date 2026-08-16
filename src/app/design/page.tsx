@@ -73,6 +73,24 @@ const SPECIMEN_TOOLS = [
   { name: "Visual Studio Code", src: "/icons/tools/vscode.svg" },
 ];
 
+/**
+ * The palette board, in the design's own order and with the design's own
+ * names. Each swatch paints itself from the same string it prints, so a swatch
+ * can never disagree with its own caption — which is the only thing a palette
+ * board is for.
+ *
+ * The hexes are literals rather than `var(--paper)` on purpose: this sheet's
+ * job is to show what the tokens resolve to, and a swatch that reads the token
+ * it is documenting would agree with itself no matter how wrong it got.
+ */
+const PALETTE = [
+  { name: "Paper", hex: "#FCFCFA", on: "#0C0C0C" },
+  { name: "Rule", hex: "#F0EDE4", on: "#0C0C0C" },
+  { name: "Marker", hex: "#D8F24B", on: "#0C0C0C" },
+  { name: "Muted", hex: "#6E6A5E", on: "#F7F5EF" },
+  { name: "Ink", hex: "#0C0C0C", on: "#F7F5EF" },
+];
+
 function Specimen({
   name,
   children,
@@ -95,6 +113,29 @@ export default function DesignSystemPage() {
     <main className="flex-1 py-16">
       <Container className="max-w-4xl">
         <h1 className="text-section-title">Design system</h1>
+
+        {/* Three across and then two, which is the board Figma draws — five
+            colours never divide evenly and the leftover row is the point. */}
+        <Specimen name="Palette">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {PALETTE.map((colour) => (
+              <div
+                key={colour.name}
+                style={{ background: colour.hex, color: colour.on }}
+                className="flex h-[200px] flex-col justify-between p-6 font-semibold text-base leading-[1.3] tracking-[-0.02em]"
+              >
+                <span>{colour.name}</span>
+                <span>{colour.hex.slice(1)}</span>
+              </div>
+            ))}
+          </div>
+        </Specimen>
+
+        <Specimen name="Highlighter">
+          <p className="text-display">
+            <span className="marker-swipe">not the whole internet</span>
+          </p>
+        </Specimen>
 
         <Specimen name="Logo">
           <Logo />
@@ -219,7 +260,7 @@ export default function DesignSystemPage() {
         <Specimen name="Countdown">
           <Countdown
             from="0:09:59"
-            className="font-medium font-mono text-[#f14b23] text-[15px]"
+            className="font-medium font-mono text-ink text-[15px]"
           />
         </Specimen>
 

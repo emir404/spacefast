@@ -85,7 +85,7 @@ export function Hero() {
           <StaggerItem>
             {/* One sentence that happens to end in a logo, so it is one
                 paragraph rather than a label beside an image. */}
-            <p className="flex items-center gap-1.5 rounded-full bg-surface-subtle px-4 py-2 text-center font-medium text-ink/70 text-sm leading-[1.1] tracking-[-0.04em]">
+            <p className="flex items-center gap-1.5 rounded-full bg-rule px-4 py-2 text-center font-medium text-ink/70 text-sm leading-[1.1] tracking-[-0.04em]">
               Brought to you by makers of
               <TumblrWordmark />
             </p>
@@ -93,11 +93,20 @@ export function Hero() {
 
           <StaggerItem>
             <h1 className="max-w-3xl text-balance text-center text-display">
-              Show it to your people,{" "}
-              {/* The design breaks the line here. Below `sm` the heading is
-                  narrow enough that the natural wrap reads better. */}
-              <br className="hidden sm:inline" />
-              not the whole internet
+              Show it to your people,
+              {/* The design's break, and it holds at every width rather than
+                  only from `sm`: the stroke below overshoots its first word by
+                  0.4em, and an inline background paints over whatever text
+                  precedes it, so on a phone the natural wrap put the swipe
+                  straight through this comma. Starting the phrase on its own
+                  line is both what the design draws and the only version with
+                  nothing to its left to paint over. */}
+              <br />
+              {/* The page's one saturated colour, spent on the half of the
+                  sentence that carries the argument. `marker-swipe` is a
+                  background rather than a box, so the stroke follows the words
+                  and redraws itself on each line when the phrase wraps. */}
+              <span className="marker-swipe">not the whole internet</span>
             </h1>
           </StaggerItem>
 

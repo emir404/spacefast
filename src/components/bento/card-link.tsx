@@ -61,9 +61,14 @@ export function CardLink({ caption }: { caption: React.ReactNode }) {
 
             <SceneItem delay={0.46} drift={{ y: 16 }}>
               <div className="relative flex h-[calc(120*var(--u))] w-[calc(250*var(--u))] flex-col overflow-hidden rounded-[calc(15*var(--u))] bg-[#f2f2f2]">
-                <div className="flex h-[calc(88*var(--u))] w-full shrink-0 items-end bg-[linear-gradient(163.545deg,#ff7a4d_3.671%,#f14b23_96.329%)] px-[calc(14*var(--u))] pb-[calc(12*var(--u))]">
+                {/* The published page wearing its own colours. Marker rather
+                    than Ink because this is the one thing in the bento that is
+                    Spacefast showing off, and a flat accent is what the design
+                    put here — only the accent has changed. The wordmark flips
+                    to the dark cut with it: the white one is 1.2:1 on lime. */}
+                <div className="flex h-[calc(88*var(--u))] w-full shrink-0 items-end bg-marker px-[calc(14*var(--u))] pb-[calc(12*var(--u))]">
                   <Image
-                    src="/brand/spacefast-wordmark-white.svg"
+                    src="/brand/spacefast-wordmark.svg"
                     alt=""
                     width={114.957}
                     height={13.666}
@@ -133,9 +138,12 @@ export function CardLink({ caption }: { caption: React.ReactNode }) {
                 Keeps the same link forever
               </span>
             </span>
+            {/* Ink, not Marker: the palette's accent is a highlighter and
+                reads at 1.2:1 as 15px type on a white card. Mono and counting
+                down is what makes this urgent, not its colour. */}
             <Countdown
               from="5:58:41"
-              className="w-[calc(64.912*var(--u))] whitespace-nowrap font-medium font-mono text-[#f14b23] text-[calc(15*var(--u))] leading-[calc(20*var(--u))]"
+              className="w-[calc(64.912*var(--u))] whitespace-nowrap font-medium font-mono text-ink text-[calc(15*var(--u))] leading-[calc(20*var(--u))]"
             />
           </div>
         </div>

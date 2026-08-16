@@ -19,8 +19,8 @@ type IconProps = {
  * is close but draws the back sheet as a full rectangle where this draws only
  * its top-right corner, so it is not a substitute.
  *
- * The stroke is baked in as white: this icon only ever sits on the brand
- * gradient, which is the one place white is correct.
+ * The stroke is baked in as white: this icon only ever sits on the primary
+ * button's near-black gradient, which is the one place white is correct.
  */
 export function CopySimpleIcon({ className }: IconProps) {
   return (

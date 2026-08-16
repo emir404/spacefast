@@ -61,13 +61,18 @@ export function CardHistory({ caption }: { caption: React.ReactNode }) {
                 <div
                   className={cn(
                     "flex h-[calc(30*var(--wk))] w-[calc(364*var(--wk))] items-center gap-[calc(8*var(--wk))] rounded-[calc(6*var(--wk))] px-[calc(8*var(--wk))]",
-                    version.tone === "restore" && "bg-[#ff603d]",
+                    version.tone === "restore" && "bg-ink",
                   )}
                 >
                   <span
                     className={cn(
                       "size-[calc(7*var(--wk))] shrink-0 rounded-full",
-                      version.tone === "live" && "bg-[#28c840]",
+                      // Not Marker, tempting as a green accent is on a dot that
+                      // used to be the system green: at 1.3:1 on white it is
+                      // the one place the accent would have to be a mark
+                      // rather than a ground. Solid Ink against the 15% Ink of
+                      // the rows below it says "current" far more plainly.
+                      version.tone === "live" && "bg-ink",
                       version.tone === "restore" && "bg-white",
                       version.tone === "past" && "bg-[rgba(14,14,16,0.15)]",
                     )}

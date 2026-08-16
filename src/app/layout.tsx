@@ -8,9 +8,10 @@ import "./globals.css";
 export const metadata: Metadata = createMetadata();
 
 // One colour, unconditionally: the page is light whatever the OS prefers, so
-// browser chrome that keys off this should be too.
+// browser chrome that keys off this should be too. This is `--canvas` — the
+// literal is unavoidable, since a `<meta>` tag cannot read a CSS variable.
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f7f5ef",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -30,14 +30,16 @@ export default async function Image() {
         flexDirection: "column",
         justifyContent: "center",
         padding: "80px",
-        background: "#ffffff",
-        color: "#171717",
+        // Satori has no CSS variables, so the palette is inlined here: canvas,
+        // ink, and muted for the line underneath.
+        background: "#f7f5ef",
+        color: "#0c0c0c",
       }}
     >
       <div style={{ fontFamily: "Recoleta", fontSize: 88, letterSpacing: -2 }}>
         {siteConfig.name}
       </div>
-      <div style={{ marginTop: 24, fontSize: 36, color: "#737373" }}>
+      <div style={{ marginTop: 24, fontSize: 36, color: "#6e6a5e" }}>
         {siteConfig.description}
       </div>
     </div>,

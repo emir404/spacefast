@@ -50,6 +50,8 @@ type Piece =
       src: string;
       /** Draw the design's wide ambient shadow beneath this one. */
       glow?: boolean;
+      /** Draw the tight contact shadow a solid object casts. */
+      lift?: boolean;
     })
   | (PieceBox & { sketch: SketchName });
 
@@ -80,6 +82,7 @@ const PIECES: readonly Piece[] = [
   {
     id: "folder-pink",
     src: "/scene/folder-pink.png",
+    lift: true,
     x: 24.668,
     y: 68.983,
     w: 11.837,
@@ -119,6 +122,7 @@ const PIECES: readonly Piece[] = [
   {
     id: "folder-blue",
     src: "/scene/folder-blue.png",
+    lift: true,
     x: 67.258,
     y: 75.83,
     w: 11.301,
@@ -179,6 +183,19 @@ const PICKED_UP = { scale: 1.12, transition: springs.grab };
  * the whole arrangement instead of ten separate lifts.
  */
 const AMBIENT = "drop-shadow-[0_0.25cqw_5.6cqw_rgb(0_0_0/0.12)]";
+
+/**
+ * The folders' own shadow — tight where the ambient one is wide, because a
+ * solid object sitting on a surface casts a contact shadow rather than a haze.
+ * Measured off the asset it replaces: black reaching 0.4 at the edge and gone
+ * within 8px of a 279px-wide drawing, which is the 0.13/0.34cqw below.
+ *
+ * It is here rather than in the PNG for the reason the whole scene works this
+ * way — a baked shadow needs an opaque background to sit on, and that white box
+ * was visible against the page. Drawn in CSS it scales with the piece and the
+ * asset gets to keep its transparency.
+ */
+const LIFT = "drop-shadow-[0_0.13cqw_0.34cqw_rgb(0_0_0/0.4)]";
 
 /**
  * The footer's field of draggable objects.
@@ -338,7 +355,11 @@ function ScenePiece({
               // Otherwise the browser's native image drag hijacks the gesture
               // the moment you try to move a piece.
               draggable={false}
-              className={cn("object-contain", piece.glow && AMBIENT)}
+              className={cn(
+                "object-contain",
+                piece.glow && AMBIENT,
+                piece.lift && LIFT,
+              )}
             />
           )}
         </motion.div>

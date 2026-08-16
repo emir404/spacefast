@@ -12,9 +12,8 @@
  * Theme tokens
  *
  * `@theme inline` is what turns a CSS variable into a Tailwind utility, so
- * everything the design will reach for lives here. The colour values further
- * down are a deliberately neutral placeholder palette — swap them when the
- * brand palette lands and every component follows automatically.
+ * everything the design will reach for lives here. The values themselves are
+ * further down, under `:root`.
  * ------------------------------------------------------------------------- */
 @theme inline {
   /* Typography. `font-heading` is Recoleta (see lib/fonts.ts); `font-sans` is
@@ -27,6 +26,19 @@
   --font-mono:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
+  /* The palette, by the names the design gives it: `bg-paper`, `border-rule`,
+   * `bg-marker`, `text-muted`, `text-ink`. These five are the vocabulary —
+   * everything below is one of them wearing a job title. */
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+  --color-marker: var(--marker);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+
+  /* The lighter stop of the primary button's gradient. Not a palette colour of
+   * its own — ink with the contrast taken out of it. */
+  --color-ink-soft: var(--ink-soft);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -37,7 +49,6 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -47,32 +58,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Brand. `ink` is the near-black the headings are set in — deliberately not
-   * `foreground`, which the placeholder palette owns and will keep changing.
-   * `brand-soft`/`brand` are the two stops of the classic button's gradient. */
-  --color-ink: var(--ink);
-  --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
-
-  /* The secondary classic button's gradient, plus the label colour on it. */
+  /* The secondary classic button's fill and the label colour on it. */
   --color-raised: var(--raised);
-  --color-raised-soft: var(--raised-soft);
   --color-raised-foreground: var(--raised-foreground);
-
-  /* The barely-there fill behind the hero's badge. It earns a token only
-   * because it has to invert — a near-white pill on a dark page is the one way
-   * this design breaks if the theme is ever switched. */
-  --color-surface-subtle: var(--surface-subtle);
-
-  /* The hairline the FAQ rules are drawn in — lighter and cooler than
-   * `border`, and, like `surface-subtle`, a colour that has to invert rather
-   * than dim: 30% of a pale grey is nothing at all on a dark page. */
-  --color-rule: var(--rule);
-
-  /* The bento cards' paper cream. Deliberately does NOT invert — the
-   * illustrations printed on it are drawn for light, same reasoning as the
-   * chat bubbles' literal colours. */
-  --color-surface-card: var(--surface-card);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -96,8 +84,10 @@
     0 6px 3.848px rgb(0 0 0 / 0.02), 0 3px 2.886px rgb(0 0 0 / 0.02),
     0 1.924px 1.924px rgb(0 0 0 / 0.02);
 
-  /* The bento cards' lift — one soft layer, straight from Figma. */
-  --shadow-card: 0 4px 24px rgb(14 14 16 / 0.06);
+  /* The bento cards' lift — one soft layer, straight from Figma, cast in Ink.
+   * Written out rather than `var(--ink)` because a shadow needs the channels,
+   * not the colour, and the token is a hex. */
+  --shadow-card: 0 4px 24px rgb(12 12 12 / 0.06);
 }
 
 /* ---------------------------------------------------------------------------
@@ -125,7 +115,45 @@
   letter-spacing: -0.02em;
 }
 
-/* Placeholder palette — neutral greys, no brand opinion yet. */
+/* ---------------------------------------------------------------------------
+ * The highlighter
+ *
+ * A single hand-drawn stroke in Marker, swiped across a run of words. It is a
+ * background on the inline text rather than a positioned element, which buys
+ * two things: the stroke follows the words wherever the line wraps, and
+ * `box-decoration-break: clone` redraws it on each line instead of stretching
+ * one swipe across all of them.
+ *
+ * Everything is in `em`, so it holds at any point on the headline's clamp.
+ *
+ *   size    100% × 1.02em  a hair over one line, which is what the design
+ *                          measures; the SVG is exported
+ *                          `preserveAspectRatio="none"` so it can be told both
+ *   position   +0.14em     the design sits it low, biting the baseline rather
+ *                          than the x-height
+ *   padding   left/right   the stroke overshoots the words, further at the
+ *                          ragged end it starts from; the negative margin
+ *                          hands the space back so the words don't move
+ *
+ * Vertical padding is deliberately absent: an inline box's background already
+ * paints outside the line box, so the stroke can hang below the descenders
+ * without touching the line height.
+ *
+ * Not called `text-marker`: `--color-marker` already generates that name as a
+ * text colour, and the two would fight — the words came out the same green as
+ * the stroke behind them.
+ * ------------------------------------------------------------------------- */
+@utility marker-swipe {
+  background-image: url("/scene/marker.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 1.02em;
+  background-position: center calc(50% + 0.14em);
+  padding-inline: 0.4em 0.17em;
+  margin-inline: -0.4em -0.17em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 :root {
   /* The page is light-only, and this is what makes that true of the parts CSS
    * doesn't paint: scrollbars, form controls, the canvas behind a rubber-band
@@ -145,39 +173,77 @@
   --header-height: 104px;
   --hero-height: min(100svh - var(--header-height), 1080px);
 
-  --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* -------------------------------------------------------------------------
+   * The palette. Five colours, and the page they are printed on.
+   *
+   * They are named for what they are rather than for where they are used, so a
+   * component reaches for `rule` because it wants a hairline and not because it
+   * happens to be an FAQ. Nothing below this block introduces a sixth colour;
+   * everything is one of these, a tint of one, or the canvas.
+   * ---------------------------------------------------------------------- */
+
+  /* Paper — the raised surface. Lighter and cooler than the page, which is the
+   * whole trick: a card reads as printed stock laid on the canvas. */
+  --paper: #fcfcfa;
+
+  /* Rule — hairlines, and the flat fill of the quiet pills. The one colour
+   * doing two jobs, because a hairline and a whisper of a fill are the same
+   * gesture at different sizes. */
+  --rule: #f0ede4;
+
+  /* Marker — the highlighter, and the only saturated colour in the system.
+   *
+   * One rule governs it: Marker is always a ground with Ink on top, never a
+   * mark of its own. It is 1.2:1 against white, so as a line, a dot or a glyph
+   * it is barely there, while as a field behind Ink it is 15:1 and sings. That
+   * is why it is the swipe under the headline, the published page's own header
+   * and the unread badge — and why the "live" dot beside it is Ink. */
+  --marker: #d8f24b;
+
+  /* Muted — warm grey. Secondary type, and the colour the quieter fills are
+   * tints of. */
+  --muted: #6e6a5e;
+
+  /* Ink — type, and the dark end of the primary button. */
+  --ink: #0c0c0c;
+
+  /* The page itself: half a step warmer and darker than Paper, so that Paper
+   * has something to sit on. Everything the design draws is on this ground. */
+  --canvas: #f7f5ef;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--rule);
+  --secondary-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --accent: var(--rule);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --destructive-foreground: var(--paper);
+  --border: var(--rule);
+  --input: var(--rule);
 
-  /* Brand values, straight from the design. */
-  --ink: #0e0e10;
-  --brand-soft: #f67c61;
-  --brand: #ff603d;
-  --raised-soft: #f3f3f3;
-  --raised: #e8e4e4;
-  --raised-foreground: #111111;
-  --surface-subtle: #fafafa;
-  --rule: rgb(205 214 218 / 0.3);
+  /* Ink rather than Muted, which is the palette's obvious guess: rings are
+   * drawn at 50%, and Muted halved onto this page is a 1.9:1 smudge — under
+   * the 3:1 a focus indicator owes. Halved Ink clears it at 3.5:1. */
+  --ring: var(--ink);
 
-  /* Figma draws the bento cards as rgb(245 243 238 / 0.8) over the white page;
-   * stored pre-composited so the cards read as printed paper on any ground. */
-  --surface-card: #f7f5f1;
+  /* The primary classic button is a short fall from this to `ink`. Barely a
+   * gradient — just enough that the pill has a top and a bottom. */
+  --ink-soft: #373434;
+
+  /* The secondary classic button. The design draws it as Muted at 10% over the
+   * page; it is stored pre-composited because the same button is also used over
+   * the closing section's photograph, where a 10% tint would leave black type
+   * on a dark picture. */
+  --raised: #e9e7e0;
+  --raised-foreground: var(--ink);
 }
 
 @layer base {

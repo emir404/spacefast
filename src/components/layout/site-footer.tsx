@@ -60,7 +60,7 @@ export function SiteFooter() {
               <StaggerItem>
                 {/* One sentence that happens to end in a logo, so it is one
                     paragraph rather than a label beside an image. */}
-                <p className="flex w-fit items-center gap-1.5 rounded-full bg-surface-subtle px-4 py-2 text-center font-medium text-ink/70 text-sm leading-[1.1] tracking-[-0.04em]">
+                <p className="flex w-fit items-center gap-1.5 rounded-full bg-rule px-4 py-2 text-center font-medium text-ink/70 text-sm leading-[1.1] tracking-[-0.04em]">
                   Brought to you by makers of
                   <TumblrWordmark />
                 </p>
